@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c4s37q7j0vhdp"]
+
+[ext_resource type="Script" uid="uid://bs5yr33kdjqre" path="res://scene_viewer.gd" id="1_dvfrw"]
+[ext_resource type="Texture2D" uid="uid://c2bfq6qbxrriu" path="res://textures/front.png" id="3_j6bf6"]
+[ext_resource type="Texture2D" uid="uid://doqes5i24pmgn" path="res://textures/back_hd.png" id="4_j6bf6"]
+[ext_resource type="Texture2D" uid="uid://dnbgjv2glxp0g" path="res://textures/back.png" id="4_t8tvq"]
+[ext_resource type="Texture2D" uid="uid://dwbrr2oa4u4sg" path="res://textures/front_hd.png" id="5_t8tvq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gl7f4"]
+size = Vector3(5, 5, 5)
+
+[node name="Scene Viewer" type="Node3D" unique_id=1799128072]
+script = ExtResource("1_dvfrw")
+texture_front = ExtResource("3_j6bf6")
+texture_back = ExtResource("4_t8tvq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=563528639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.486319)
+
+[node name="Back" type="Sprite3D" parent="." unique_id=390193213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004847586)
+texture_filter = 5
+texture = ExtResource("4_j6bf6")
+
+[node name="QRArea" type="Area3D" parent="Back" unique_id=555655375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.548266, -12.610349, 2.9695802)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Back/QRArea" unique_id=579416353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2082329, 0)
+shape = SubResource("BoxShape3D_gl7f4")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="Front" type="Sprite3D" parent="." unique_id=1414448050]
+texture_filter = 5
+texture = ExtResource("5_t8tvq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2103324189]
+
+[node name="Mobile Control" type="Control" parent="CanvasLayer" unique_id=1186232394]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MovePad" type="Control" parent="CanvasLayer/Mobile Control" unique_id=371267047]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 407.0
+offset_right = 236.0
+offset_bottom = -24.0
+grow_vertical = 2
+
+[node name="Base" type="ColorRect" parent="CanvasLayer/Mobile Control/MovePad" unique_id=815667590]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 212.0
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.15, 0.35)
+
+[node name="Knob" type="ColorRect" parent="CanvasLayer/Mobile Control/MovePad" unique_id=1538152050]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 76.0
+offset_right = 136.0
+offset_bottom = 136.0
+mouse_filter = 2
+color = Color(0.95, 0.97, 1, 0.65)
+
+[node name="OrbitPad" type="Control" parent="CanvasLayer/Mobile Control" unique_id=1939553864]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -236.0
+offset_top = 407.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Base" type="ColorRect" parent="CanvasLayer/Mobile Control/OrbitPad" unique_id=2138241765]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 212.0
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.15, 0.35)
+
+[node name="Knob" type="ColorRect" parent="CanvasLayer/Mobile Control/OrbitPad" unique_id=1450233023]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 76.0
+offset_right = 136.0
+offset_bottom = 136.0
+mouse_filter = 2
+color = Color(0.95, 0.97, 1, 0.65)
+
+[node name="Actions" type="VBoxContainer" parent="CanvasLayer/Mobile Control" unique_id=1756908598]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 220.0
+theme_override_constants/separation = 8
+
+[node name="ZoomIn" type="Button" parent="CanvasLayer/Mobile Control/Actions" unique_id=111538052]
+layout_mode = 2
+text = "+"
+
+[node name="ZoomOut" type="Button" parent="CanvasLayer/Mobile Control/Actions" unique_id=240103908]
+layout_mode = 2
+text = "-"
+
+[node name="Reset" type="Button" parent="CanvasLayer/Mobile Control/Actions" unique_id=259175814]
+layout_mode = 2
+text = "R"
